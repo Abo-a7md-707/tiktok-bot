@@ -1,3 +1,4 @@
+import sys
 import os
 import re
 import shutil
@@ -27,7 +28,8 @@ threading.Thread(
 def _download_media(url: str, out_dir: str) -> str:
     out_tmpl = os.path.join(out_dir, "%(title).60s.%(ext)s")
     cmd = [
-        "yt-dlp",
+        sys.executable, "-m", "yt_dlp",
+
         "--no-playlist",
         "--merge-output-format", "mp4",
         "-f", "bv*+ba/b",
